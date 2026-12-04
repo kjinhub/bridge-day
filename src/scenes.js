@@ -94,6 +94,12 @@ function animateFigure(timeline, figure, angle, start = 0) {
 }
 
 const entrances = {
+  profile(timeline, slide) {
+    timeline
+      .from(slide.querySelector('.profile-head'), { y: 22, opacity: 0, duration: .7, ease: 'power3.out' })
+      .from(slide.querySelectorAll('.profile-list li'), { x: 26, opacity: 0, duration: .5, stagger: .11, ease: 'power3.out' }, .35)
+      .from(slide.querySelectorAll('.profile-stats li'), { y: 20, opacity: 0, duration: .5, stagger: .09, ease: 'power3.out' }, .95);
+  },
   opening(timeline, slide) {
     const letters = slide.querySelectorAll('[data-type] > span');
     timeline.set(letters, { opacity: 0 })
