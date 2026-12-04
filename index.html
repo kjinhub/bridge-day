@@ -5,189 +5,324 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0d17">
   <meta name="description" content="배움에서 경험까지, 브릿지데이 신입생 발표.">
-  <title>만드는 사람입니다 · 브릿지데이</title>
+  <title>따라 하다 보니 여기까지 · 브릿지데이</title>
   <link rel="icon" href="data:,">
   <script type="module" src="./src/main.js"></script>
 </head>
-<body>
-  <main id="impress" aria-label="만드는 사람입니다" data-width="1440" data-height="810" data-max-scale="4" data-transition-duration="0">
-    <section id="opening" class="step slide opening" aria-label="오프닝" data-cues="1" data-x="0" data-y="0">
-      <div class="opening-copy">
-        <h1 aria-label="저는 개발을 잘하는 사람이 아닙니다"><span data-typing>저는 개발을</span><br><span data-typing>잘하는 사람이 아닙니다</span></h1>
-        <p class="opening-answer" data-reveal="1">그런데 지금, 실제로 돌아가는<br>서비스를 몇 개 운영하고 있어요.</p>
+<body data-color="off">
+  <main id="impress" aria-label="따라 하다 보니 여기까지 · 브릿지데이" data-width="1440" data-height="810" data-max-scale="4" data-transition-duration="0">
+    <section id="opening" class="step" aria-label="오프닝" data-chapter="intro" data-place="intro" data-label="오프닝" data-cues="0">
+      <div class="slide-body centered">
+        <!-- 사진을 추가할 때 <img class="opening-photo" src="./media/freshman.webp" alt="">를 이곳에 넣는다. -->
+        <div class="opening-copy">
+          <p class="eyebrow">1학년, 3월</p>
+          <h1 aria-label="저도 그 자리에 앉아 있었습니다."><span data-type="opening">저도 그 자리에</span><br><span data-type="opening">앉아 있었습니다.</span></h1>
+        </div>
       </div>
     </section>
 
-    <section id="question" class="step slide question" aria-label="손들기 질문" data-cues="0" data-x="1800" data-y="80" data-z="-140" data-rotate-y="-8">
-      <h2 class="poster-copy">잘하는 동기 옆에서<br>뒤처진다고 느낀 적<br>있나요?</h2>
-      <p class="aside-copy">코딩에 자신 없었던 분, 손 들어볼까요?</p>
+    <section id="toc" class="step" aria-label="목차" data-chapter="intro" data-place="intro" data-label="목차" data-cues="0">
+      <div class="slide-body centered">
+        <h2>여기까지 온 네 단계</h2>
+        <ol class="formula-list">
+          <li class="formula-card"><div class="card-turn"><div class="card-side card-back" aria-hidden="true">01</div><div class="card-side card-front"><small>01</small><strong>배움</strong></div></div></li>
+          <li class="formula-card"><div class="card-turn"><div class="card-side card-back" aria-hidden="true">02</div><div class="card-side card-front"><small>02</small><strong>모방</strong></div></div></li>
+          <li class="formula-card"><div class="card-turn"><div class="card-side card-back" aria-hidden="true">03</div><div class="card-side card-front"><small>03</small><strong>창조</strong></div></div></li>
+          <li class="formula-card"><div class="card-turn"><div class="card-side card-back" aria-hidden="true">04</div><div class="card-side card-front"><small>04</small><strong>경험</strong></div></div></li>
+        </ol>
+      </div>
     </section>
 
-    <section id="formula" class="step slide formula" aria-label="네 단계" data-cues="4" data-x="3500" data-y="-250" data-z="-500" data-rotate-y="9">
-      <h2>배운 걸 어떻게 내 경험으로 만들었을까요?</h2>
-      <ol class="formula-list">
-        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">01</div><div class="card-side card-front" data-flip="1"><small>01</small><strong>배움</strong></div></li>
-        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">02</div><div class="card-side card-front" data-flip="2"><small>02</small><strong>모방</strong></div></li>
-        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">03</div><div class="card-side card-front" data-flip="3"><small>03</small><strong>창조</strong></div></li>
-        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">04</div><div class="card-side card-front" data-flip="4"><small>04</small><strong>경험</strong></div></li>
-      </ol>
+    <section id="peers" class="step" aria-label="잘하는 친구들" data-chapter="learn" data-place="learn" data-label="잘하는 친구들" data-cues="2">
+      <div class="slide-body centered peer-lines">
+        <p class="statement">누구는 벌써 앱을 만들었고</p>
+        <p class="statement" data-reveal="1">누구는 리눅스를 쓰고 있었고</p>
+        <p data-reveal="2">저는 그게 뭔지도 몰랐습니다</p>
+      </div>
     </section>
 
-    <section id="chess" class="step slide chess" aria-label="코딩캠프 체스" data-cues="2" data-x="4950" data-y="620" data-z="-1650" data-rotate-y="-19" data-rotate-z="3">
-      <div class="chess-context">
-        <h2>코딩캠프에서 만든 것</h2>
-        <div class="chess-demo">
-          <figure class="chess-figure">
-            <figcaption>Chess.com · 당시 화면 재구성</figcaption>
-            <div class="chess-board" role="img" aria-label="체스 경기 중반을 재구성한 체스판"></div>
+    <section id="dropout" class="step" aria-label="자퇴 고민" data-chapter="learn" data-place="learn" data-label="자퇴 고민" data-cues="0" data-enter="cut">
+      <div class="slide-body centered"><p>자퇴할까.</p></div>
+    </section>
+
+    <section id="study" class="step" aria-label="공부만으론" data-chapter="learn" data-place="learn" data-label="공부만으론" data-cues="1">
+      <div class="slide-body centered">
+        <div class="study-topics">
+          <p class="eyebrow">수업에서 배운 것</p>
+          <ul><li>React</li><li>Java</li><li>HTML</li><li>네트워크</li></ul>
+        </div>
+        <h2><span class="strike-word"><strong>공부만</strong><span aria-hidden="true" data-reveal="1"></span></span> 한다고 개발을<br>잘하게 되는 건 아니었다.</h2>
+        <p class="aside-copy" data-reveal="1">배웠는데, 뭘 만들어야 할지 몰랐습니다.</p>
+      </div>
+    </section>
+
+    <section id="beside" class="step" aria-label="잘하는 친구 옆으로" data-chapter="imitate" data-place="imitate" data-label="잘하는 친구 옆으로" data-cues="0">
+      <div class="slide-body centered">
+        <h2>그래서 잘하는 친구랑<br>친해지기로 했습니다.</h2>
+        <p class="aside-copy">동기들이 서버를 어떻게 쓰는지, 어떤 프로젝트를 하는지 옆에서 보고 따라 했습니다.</p>
+      </div>
+    </section>
+
+    <section id="linux" class="step" aria-label="리눅스" data-chapter="imitate" data-place="imitate" data-label="리눅스" data-cues="1">
+      <div class="slide-body centered">
+        <h2>친구가 리눅스를 쓰길래, 저도 바꿨습니다.</h2>
+        <div class="linux-stage">
+          <figure class="windows" data-show-at="0">
+            <div class="windows-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <figcaption class="eyebrow">Windows</figcaption>
           </figure>
-          <figure class="editor">
-            <figcaption><span class="editor-light" aria-hidden="true"></span>Tampermonkey</figcaption>
-            <div class="editor-content">
-              <p class="editor-file">userscript.js</p>
-              <pre aria-label="발표용 코드 화면 예시"><code><span class="code-comment">// ==UserScript==</span>
-<span class="code-key">// @name</span>  Chess
-<span class="code-comment">// ==/UserScript==</span>
+          <div class="terminal" aria-label="리눅스 터미널" data-reveal="1">
+            <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <pre><code><span data-type="terminal">$ uname -o</span>
+<span data-type="terminal">GNU/Linux</span>
+<span data-type="terminal">$ echo "뭐가 좋은지는 아직 모름"</span>
+<span data-type="terminal">뭐가 좋은지는 아직 모름</span></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<span class="code-comment">// 코딩캠프 당시 편집기 화면 재구성</span></code></pre>
-            </div>
+    <section id="server" class="step" aria-label="방치된 서버" data-chapter="imitate" data-place="imitate" data-label="방치된 서버" data-cues="1">
+      <div class="slide-body centered">
+        <h2>친구가 서버를 돌리길래, 저도 샀습니다.</h2>
+        <div class="server-stage">
+          <div class="dust" aria-hidden="true"></div>
+          <div class="server-model"></div>
+          <p class="server-neglect" data-reveal="1"><strong>방치 2년</strong><span class="server-days" aria-hidden="true" hidden>0일</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="chess" class="step" aria-label="체스" data-chapter="imitate" data-place="imitate" data-label="체스" data-cues="2" data-enter="slide">
+      <div class="slide-body centered">
+        <div class="chess-story">
+          <div class="chess-perspective"><div class="chess-board" role="img" aria-label="체스 경기 중반을 재구성한 체스판"></div></div>
+          <div class="chess-copy">
+            <p class="eyebrow">코딩캠프</p>
+            <h2>코딩캠프에서 Tampermonkey를 배우고,<br>체스 치팅 프로그램을 만들었습니다.</h2>
+          </div>
+        </div>
+        <div class="chess-outcome">
+          <div class="chess-ban" data-reveal="1"><strong>계정 영구 정지</strong><small>사유 — 치팅</small></div>
+          <p class="chess-lesson" data-reveal="2">배운 걸 바로 써 본 건 맞았고,<br>쓴 곳이 틀렸습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dama" class="step" aria-label="담아" data-chapter="create" data-place="create" data-label="담아" data-cues="1">
+      <div class="slide-body">
+        <h2>친구들이 앱을 만들었다길래,<br>저도 만들었어요.</h2>
+        <div class="lineage">
+          <p class="lineage-cell"><span class="lineage-label">따라 한 것</span><span><strong>책꽂힘</strong> · 앱스토어 도서 부문 1위 앱</span></p>
+          <svg class="lineage-arrow" viewBox="0 0 64 24" aria-hidden="true"><path pathLength="1" d="M2 12H60 M51 3l9 9-9 9"/></svg>
+          <p class="lineage-cell"><span class="lineage-label">바꾼 것</span><span><strong>담아</strong> · 제가 쓰고 싶은 걸로</span></p>
+        </div>
+        <div class="browser">
+          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="comparison">
+            <img class="compare-after" src="./media/dama-redesign.webp" alt="담아 리디자인 시안" width="1500" height="1006">
+            <img class="compare-before" src="./media/dama-current.webp" alt="담아 현재 운영 화면" width="1440" height="1050">
+            <span class="compare-label compare-label-before">현재 운영 화면</span>
+            <span class="compare-label compare-label-after">리디자인 시안</span>
+            <span class="compare-grip" aria-hidden="true"><b>‹ ›</b></span>
+            <input class="compare-input" aria-label="담아 현재 운영 화면과 리디자인 시안 비교 위치" type="range" min="0" max="100" value="54">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hackathon" class="step" aria-label="해커톤" data-chapter="create" data-place="create" data-label="해커톤" data-cues="1" data-enter="slide">
+      <div class="slide-body">
+        <h2>잘하는 팀의 방식을<br>가져왔습니다.</h2>
+        <p class="eyebrow method">가져온 방식 — API 계약을 바꾼 사람이 문서·백엔드·프런트까지 끝까지 책임진다</p>
+        <div class="paired lineage">
+          <figure>
+            <div class="media-frame"><img src="./media/explain.webp" alt="설명해봐의 학생 응시 화면 캡처" width="1200" height="676"></div>
+            <figcaption class="lineage-cell"><span class="lineage-label">따라 한 것</span> · 바이브톤 — 설명해봐 (최우수)</figcaption>
+          </figure>
+          <svg class="lineage-arrow" data-reveal="1" viewBox="0 0 64 24" aria-hidden="true"><path pathLength="1" d="M2 12H60 M51 3l9 9-9 9"/></svg>
+          <figure data-reveal="1">
+            <div class="media-frame"><img src="./media/itda.webp" alt="IT다 서비스 시연 화면 캡처" width="1200" height="676"></div>
+            <figcaption class="lineage-cell"><span class="lineage-label">바꾼 것</span> · 연암공대 해커톤 — IT다 (최우수)</figcaption>
           </figure>
         </div>
       </div>
-      <div class="chess-outcome">
-        <p class="chess-ban" data-reveal="1">계정 영구 정지</p>
-        <p class="chess-lesson" data-reveal="2">따라만 하면<br>내 것이 되지 않는다</p>
-      </div>
     </section>
 
-    <section id="dama" class="step slide project" aria-label="담아" data-cues="1" data-x="3860" data-y="2200" data-z="-750" data-rotate-x="12" data-rotate-y="12">
-      <h2>친구들이 앱을 만들었다길래,<br>저도 만들었어요.</h2>
-      <div class="project-body">
-        <aside class="project-caption">
-          <p class="project-name">담아</p>
-          <p class="project-detail">친구에게서<br>운영 중인 서비스까지</p>
-          <p class="swap-label"><span data-show-at="0">현재 운영 화면</span><span data-show-at="1">리디자인 시안</span></p>
-        </aside>
-        <div class="media-frame swap">
-          <img src="./media/dama-current.webp" alt="담아의 현재 웹 홈 화면" data-show-at="0" width="1440" height="1050">
-          <img src="./media/dama-redesign.webp" alt="한지와 픽셀 그래픽을 사용한 담아 웹 홈 리디자인 시안" data-show-at="1" width="1500" height="1006">
+    <section id="capstone" class="step" aria-label="대상에서 시청까지" data-chapter="experience" data-place="experience" data-label="대상에서 시청까지" data-cues="2">
+      <div class="slide-body">
+        <h2>대회에서 만든 게 수업이 되고,<br>수업에서 만든 게 실제로 쓰입니다.</h2>
+        <div class="capstone-flow">
+          <figure>
+            <div class="media-frame"><img src="./media/iraegakko.webp" alt="이래가꼬 팀의 대상 수상 사진" width="1467" height="1100"></div>
+            <figcaption>이래가꼬 · 대상</figcaption>
+          </figure>
+          <svg class="flow-arrow" data-reveal="1" viewBox="0 0 64 24" aria-hidden="true"><path pathLength="1" d="M2 12H60 M51 3l9 9-9 9"/></svg>
+          <figure data-reveal="1">
+            <div class="media-frame"><img src="./media/sandan.webp" alt="산단IT다의 지도와 상세 정보 패널" width="1500" height="705"></div>
+            <figcaption>산단IT다 · 캡스톤 디자인</figcaption>
+          </figure>
+          <svg class="flow-arrow" data-reveal="2" viewBox="0 0 64 24" aria-hidden="true"><path pathLength="1" d="M2 12H60 M51 3l9 9-9 9"/></svg>
+          <p class="test-card" data-reveal="2"><i aria-hidden="true"></i>시청에서 테스트 중</p>
         </div>
       </div>
     </section>
 
-    <section id="hackathon" class="step slide project" aria-label="설명해봐와 IT다" data-cues="1" data-x="1830" data-y="2200" data-z="-1880" data-rotate-y="-17">
-      <h2>잘하는 팀의 방식을<br>가져왔습니다.</h2>
-      <div class="project-body paired">
-        <figure>
-          <div class="media-frame"><img src="./media/explain.webp" alt="설명해봐의 학생 응시 화면 캡처" width="1200" height="676"></div>
-          <figcaption><strong>설명해봐</strong><span>바이브톤 최우수</span></figcaption>
-        </figure>
-        <figure data-reveal="1">
-          <div class="media-frame"><img src="./media/itda.webp" alt="IT다 서비스 시연 화면 캡처" width="1200" height="676"></div>
-          <figcaption><strong>IT다</strong><span>교내 해커톤 최우수</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="capstone" class="step slide project" aria-label="이래가꼬와 산단IT다" data-cues="1" data-x="-250" data-y="1750" data-z="-650" data-rotate-x="-7" data-rotate-y="15">
-      <h2>대상에서 캡스톤으로,<br>지금은 시청에서 테스트 중.</h2>
-      <div class="project-body capstone-media">
-        <figure>
-          <div class="media-frame"><img src="./media/iraegakko.webp" alt="이래가꼬 팀의 대상 수상 사진" width="1467" height="1100"></div>
-          <figcaption><strong>이래가꼬</strong><span>대상</span></figcaption>
-        </figure>
-        <figure data-reveal="1">
-          <div class="media-frame map-frame"><img src="./media/sandan.webp" alt="산단IT다에서 필지를 선택한 지도와 상세 정보 패널" width="1500" height="705"></div>
-          <figcaption><strong>산단IT다</strong><span>캡스톤 디자인</span></figcaption>
+    <section id="erpsim" class="step" aria-label="ERPsim 우승" data-chapter="experience" data-place="experience" data-label="ERPsim 우승" data-cues="1">
+      <div class="slide-body centered">
+        <div class="award-intro">
+          <p>그리고 올해,</p>
+          <h2>ERPsim Year-End Cup EAST 2026</h2>
+        </div>
+        <figure class="award-result" data-reveal="1">
+          <img src="./media/erp-final.webp" alt="ERPsim Year-End Cup EAST 2026 시상 화면" width="1270" height="722">
+          <figcaption>우승</figcaption>
+          <div class="confetti" aria-hidden="true"></div>
         </figure>
       </div>
     </section>
 
-    <section id="erpsim" class="step slide project" aria-label="ERPsim 세계대회 우승" data-cues="1" data-x="-1980" data-y="2500" data-z="-1360" data-rotate-y="-14" data-rotate-z="-4">
-      <h2>ERPsim Year-End Cup<br>EAST 2026 <em>우승</em></h2>
-      <div class="project-body">
-        <aside class="project-caption">
-          <p class="project-name">ERPsim</p>
-          <p class="project-detail">AI 활용 방식을<br>보고 팀에 적용</p>
-          <p class="swap-label"><span data-show-at="0">경기 라운드</span><span data-show-at="1">최종 우승 결과</span></p>
-        </aside>
-        <div class="media-frame swap">
-          <img src="./media/erp-round.webp" alt="ERPsim 경기 라운드 화면" data-show-at="0" width="773" height="345">
-          <img src="./media/erp-final.webp" alt="ERPsim Year-End Cup EAST 2026 우승 결과 화면" data-show-at="1" width="1270" height="722">
+    <section id="server-live" class="step" aria-label="그 서버" data-chapter="experience" data-place="imitate" data-label="그 서버" data-cues="1">
+      <div class="slide-body centered">
+        <h2>그 서버에서, 지금은<br>제가 만든 서비스가 돌아갑니다.</h2>
+        <div class="lineage lineage-stages" data-reveal="1">
+          <p class="lineage-cell"><span class="lineage-label">모방</span><span>따라 산 서버</span></p>
+          <svg class="lineage-arrow" viewBox="0 0 64 24" aria-hidden="true"><path pathLength="1" d="M2 12H60 M51 3l9 9-9 9"/></svg>
+          <p class="lineage-cell"><span class="lineage-label">창조</span><span>내 서비스를 올림</span></p>
+          <svg class="lineage-arrow" viewBox="0 0 64 24" aria-hidden="true"><path pathLength="1" d="M2 12H60 M51 3l9 9-9 9"/></svg>
+          <p class="lineage-cell"><span class="lineage-label">경험</span><span>지금 운영 중</span></p>
+        </div>
+        <div class="server-stage">
+          <div class="server-model"></div>
+          <ul class="orbit" data-reveal="1" aria-label="서버에서 돌아가는 서비스"></ul>
         </div>
       </div>
     </section>
 
-    <section id="ot" class="step slide project" aria-label="2027 신입생 OT" data-cues="1" data-x="-3550" data-y="1080" data-z="-450" data-rotate-x="8" data-rotate-y="11">
-      <h2>2027 신입생 OT,<br>지금 만들고 있습니다.</h2>
-      <div class="project-body ot-body">
-        <aside class="project-caption">
-          <p class="project-name">연암공대 OT</p>
-          <p class="project-detail">다음 장소를 찾고<br>활동을 인증합니다.</p>
-        </aside>
-        <figure>
-          <div class="media-frame phone"><img src="./media/ot-map.webp" alt="OT 참가자가 다음 장소를 확인하는 캠퍼스 지도" width="390" height="844"></div>
-          <figcaption>캠퍼스 지도</figcaption>
-        </figure>
-        <figure data-reveal="1">
-          <div class="media-frame phone"><img src="./media/ot-qr.webp" alt="신입생 OT QR 인증 확인 화면" width="390" height="844"></div>
-          <figcaption>QR 인증</figcaption>
-        </figure>
+    <section id="ot" class="step" aria-label="OT 앱" data-chapter="experience" data-place="experience" data-label="OT 앱" data-cues="0" data-enter="slide-up">
+      <div class="slide-body">
+        <h2>지금은 여러분을 위한 걸<br>만들고 있습니다.</h2>
+        <div class="ot-media">
+          <figure>
+            <div class="media-frame phone"><img src="./media/ot-map.webp" alt="OT 참가자가 다음 장소를 확인하는 캠퍼스 지도" width="390" height="844"></div>
+            <figcaption>캠퍼스 지도</figcaption>
+          </figure>
+          <figure>
+            <div class="media-frame phone"><img src="./media/ot-qr.webp" alt="신입생 OT QR 인증 확인 화면" width="390" height="844"></div>
+            <figcaption>QR 인증</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="strength" class="step" aria-label="강점" data-chapter="outro" data-place="summit" data-label="강점" data-cues="1">
+      <div class="slide-body centered">
+        <h2>이게 제 강점입니다.</h2>
+        <ol class="formula-list strength-list">
+          <li><small>01</small><strong>배움</strong><p>수업에서 배운 것</p><span>React · Java · HTML · 네트워크</span></li>
+          <li><small>02</small><strong>모방</strong><p>잘하는 사람을 따라 하기</p><span>동기들의 서버·프로젝트 · 책꽂힘 · 바이브톤</span></li>
+          <li><small>03</small><strong>창조</strong><p>내가 해보고 싶은 걸로 바꾸기</p><span>담아 · 설명해봐 · IT다</span></li>
+          <li><small>04</small><strong>경험</strong><p>다음 프로젝트의 재료가 되기</p><span>이래가꼬 → 산단IT다 · ERPsim · OT 앱</span></li>
+        </ol>
+        <svg class="cycle-arrow" data-reveal="1" viewBox="0 0 1264 85" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M1118 5v28q0 26-26 26H172q-26 0-26-26V5 M134 17l12-12 12 12"/>
+        </svg>
       </div>
     </section>
 
-    <section id="results" class="step slide results" aria-label="학점과 장학금·상금" data-cues="2" data-x="-3660" data-y="-630" data-z="-1140" data-rotate-y="-5">
-      <h2>대학 생활에서 쌓인 것</h2>
-      <div class="results-grid">
-        <div class="result">
-          <p class="result-label">학점 백분위</p>
-          <p class="score" data-reveal="1">99%</p>
+    <section id="yours" class="step" aria-label="여러분의 4단계" data-chapter="outro" data-place="summit" data-label="여러분의 4단계" data-cues="4">
+      <div class="slide-body centered">
+        <h2>1학년으로 돌아간다면, 이것부터.</h2>
+        <ol class="action-list">
+          <li data-reveal="1"><strong>배움</strong><span>수업은 성실히 듣되, 그것만으로 끝내지 않기</span></li>
+          <li data-reveal="2"><strong>모방</strong><span>잘하는 사람 옆에 가서 쓰는 도구, 하는 방식을 따라 하기</span></li>
+          <li data-reveal="3"><strong>창조</strong><span>따라 한 것 중 딱 하나만 내가 해보고 싶은 걸로 바꿔 만들기</span></li>
+          <li data-reveal="4"><strong>경험</strong><span>그걸 들고 해커톤이나 공모전에 나가서 다음 재료로 쓰기</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ending" class="step" aria-label="엔딩" data-chapter="outro" data-place="overview" data-label="엔딩" data-cues="2">
+      <div class="slide-body">
+        <div class="map-window">
+          <ol class="map-islands" aria-label="네 단계의 섬">
+            <li>01 배움</li><li>02 모방</li><li>03 창조</li><li>04 경험</li>
+          </ol>
+          <svg class="map-route" viewBox="0 0 1264 330" aria-hidden="true">
+            <path pathLength="1" d="M108 244L325 203"/>
+            <path pathLength="1" d="M325 203L480 173"/>
+            <path pathLength="1" d="M480 173L575 137"/>
+            <path pathLength="1" d="M575 137L676 169"/>
+            <path pathLength="1" d="M676 169L804 112"/>
+            <path pathLength="1" d="M804 112L910 142"/>
+            <path pathLength="1" d="M910 142L1008 88"/>
+            <path pathLength="1" d="M1008 88L1110 119"/>
+            <path class="future-link" pathLength="1" d="M1110 119L1194 49" data-reveal="1"/>
+          </svg>
+          <ol class="project-map" aria-label="거쳐온 프로젝트">
+            <li style="--x: 108px; --y: 244px">1학년의 나</li>
+            <li class="waypoint" style="--x: 325px; --y: 203px">리눅스 · 서버</li>
+            <li style="--x: 480px; --y: 173px">담아</li>
+            <li style="--x: 575px; --y: 137px">설명해봐</li>
+            <li style="--x: 676px; --y: 169px">IT다</li>
+            <li style="--x: 804px; --y: 112px">이래가꼬</li>
+            <li style="--x: 910px; --y: 142px">산단IT다</li>
+            <li style="--x: 1008px; --y: 88px">ERPsim</li>
+            <li style="--x: 1110px; --y: 119px">OT 앱</li>
+            <li class="future-point" style="--x: 1194px; --y: 49px" data-reveal="1">여러분의 첫 프로젝트</li>
+          </ol>
         </div>
-        <div class="result">
-          <p class="result-label">장학금 · 상금 합계</p>
-          <p class="money" data-reveal="2" aria-label="500만 원 이상"><span data-counter>500만 원+</span></p>
+        <div class="closing-copy" data-reveal="2">
+          <h2>잘하는 걸 따라 하다 보니<br>여기까지 왔습니다.<br><em>여러분도 그래도 됩니다.</em></h2>
         </div>
       </div>
-      <p class="result-sources" data-reveal="2">성적 장학금 · 전문인재 장학금 · 대회 상금 · 멘토링 우수사례 상금</p>
     </section>
 
-    <section id="practice" class="step slide practice" aria-label="신입생에게 권하는 세 가지" data-cues="3" data-x="-1940" data-y="-860" data-z="-530" data-rotate-y="8">
-      <h2>신입생이 바로 할 수 있는 세 가지</h2>
-      <ol>
-        <li data-reveal="1"><span>01</span><strong>수업 예제를 일주일 안에 바꿔 만들기</strong></li>
-        <li data-reveal="2"><span>02</span><strong>써보고 싶은 아이디어를 재료 노트에 쓰기</strong></li>
-        <li data-reveal="3"><span>03</span><strong>해커톤에 나가서 경험 쌓기</strong></li>
-      </ol>
-    </section>
-
-    <section id="ending" class="step slide ending" aria-label="전체 프로젝트 지도와 마지막 문장" data-cues="1" data-x="600" data-y="500" data-z="210" data-scale="6.8">
-      <div class="map-window">
-        <ul class="project-map" aria-label="거쳐온 프로젝트">
-          <li style="--x: 8%; --y: 59%">담아</li>
-          <li style="--x: 23%; --y: 29%">설명해봐</li>
-          <li style="--x: 36%; --y: 48%">IT다</li>
-          <li style="--x: 48%; --y: 72%">이래가꼬</li>
-          <li style="--x: 61%; --y: 55%">산단IT다</li>
-          <li style="--x: 70%; --y: 20%">ERPsim</li>
-          <li style="--x: 85%; --y: 40%">OT</li>
-          <li style="--x: 90%; --y: 69%">뽀모도로</li>
+    <section id="campus-tips" class="step" aria-label="학교에서 챙길 것" data-chapter="outro" data-place="summit" data-label="학교에서 챙길 것" data-cues="2">
+      <div class="slide-body centered">
+        <p class="eyebrow">학교 생활 중 챙기면 좋은 것</p>
+        <h2>학교가 이미 깔아 둔 길,<br><em>챙기세요.</em></h2>
+        <ul class="tips-grid" data-reveal="1">
+          <li><small>01</small><strong>전문인재장학생</strong></li>
+          <li><small>02</small><strong>러닝메이트</strong></li>
+          <li><small>03</small><strong>전공멘토링</strong></li>
+          <li><small>04</small><strong>마일리지</strong></li>
+          <li><small>05</small><strong>비교과 프로그램</strong></li>
+          <li><small>06</small><strong>대외활동 우수사례</strong></li>
         </ul>
-      </div>
-      <div class="closing-copy" data-reveal="1">
-        <p>저는 개발을 잘하는 사람이 아닙니다.</p>
-        <h2>하지만 저는<br><em>만드는</em> 사람입니다.</h2>
-        <a href="https://dailydama.co.kr/" target="_blank" rel="noopener">dailydama.co.kr <span aria-hidden="true">↗</span></a>
+        <p class="tips-note" data-reveal="2">참여만 해도 <em>장학</em>으로 이어지게 잘 짜여 있습니다. 하다 보면 따라옵니다.</p>
       </div>
     </section>
+
+    <div class="island" data-place="learn" aria-hidden="true">01 배움</div>
+    <div class="island" data-place="imitate" aria-hidden="true">02 모방</div>
+    <div class="island" data-place="create" aria-hidden="true">03 창조</div>
+    <div class="island" data-place="experience" aria-hidden="true">04 경험</div>
   </main>
 
-  <header class="deck-header" aria-hidden="true"><span>브릿지데이 <i></i> <span id="chapter">오프닝</span></span><span id="slide-number">01 / 12</span></header>
+  <template id="server-box">
+    <div class="server-space" role="img" aria-label="미니 서버">
+      <div class="server-box" aria-hidden="true">
+        <div class="server-face server-front"><span class="server-vents"></span><i class="server-led"></i></div>
+        <div class="server-face server-back"></div>
+        <div class="server-face server-right"></div>
+        <div class="server-face server-left"></div>
+        <div class="server-face server-top"></div>
+        <div class="server-face server-bottom"></div>
+      </div>
+    </div>
+  </template>
+
+  <div class="color-wave" aria-hidden="true"></div>
+  <header class="deck-header" aria-hidden="true"><span id="chapter">브릿지데이 — 오프닝</span><span id="slide-number">01 / 18</span></header>
   <p class="sr-only" id="slide-announcement" role="status"></p>
   <nav class="controls" aria-label="발표 조작">
     <button id="previous" type="button" aria-label="이전" aria-keyshortcuts="ArrowLeft" title="이전 (←)">←</button>
     <button id="next" type="button" aria-label="다음" aria-keyshortcuts="ArrowRight" title="다음 (→)">→</button>
     <button id="fullscreen" type="button" aria-label="전체 화면" aria-keyshortcuts="f" title="전체 화면 (F)">⛶</button>
   </nav>
-  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+  <ol class="progress" aria-hidden="true">
+    <li>01 배움</li><li>02 모방</li><li>03 창조</li><li>04 경험</li>
+  </ol>
 </body>
 </html>

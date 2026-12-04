@@ -2,204 +2,161 @@ import 'impress.js/src/impress.js';
 import 'impress.js/src/lib/gc.js';
 import 'impress.js/src/lib/util.js';
 import 'impress.js/src/plugins/resize/resize.js';
-import { gsap } from 'gsap';
-import { movePresentation } from './navigation.js';
+import { chapterProgress, movePresentation, transitionFor } from './navigation.js';
+import { createScenes, prepareScenes } from './scenes.js';
 import './style.css';
+
+const PLACES = {
+  intro: { x: 0, y: 0, z: 0, rotateY: 0, scale: 1 },
+  learn: { x: 2600, y: -900, z: -300, rotateY: 8, scale: 1 },
+  imitate: { x: 5200, y: -2100, z: -700, rotateY: -10, scale: 1 },
+  create: { x: 7800, y: -3300, z: -300, rotateY: 9, scale: 1 },
+  experience: { x: 10400, y: -4500, z: -800, rotateY: -8, scale: 1 },
+  summit: { x: 5200, y: -2250, z: 0, rotateY: 0, scale: 4 },
+  overview: { x: 5200, y: -2250, z: 0, rotateY: 0, scale: 9 },
+};
+
+const CHAPTER_LABELS = {
+  intro: '브릿지데이',
+  learn: '01 배움',
+  imitate: '02 모방',
+  create: '03 창조',
+  experience: '04 경험',
+  outro: '브릿지데이',
+};
 
 const root = document.querySelector('#impress');
 const slides = [...root.querySelectorAll('.step')];
-const revealCounts = slides.map((slide) => Number(slide.dataset.cues));
+const body = document.body;
 const previousButton = document.querySelector('#previous');
 const nextButton = document.querySelector('#next');
 const fullscreenButton = document.querySelector('#fullscreen');
 const chapter = document.querySelector('#chapter');
 const slideNumber = document.querySelector('#slide-number');
 const announcement = document.querySelector('#slide-announcement');
-const progress = document.querySelector('#progress-bar');
+const progressCells = [...document.querySelectorAll('.progress li')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const formatter = new Intl.NumberFormat('ko-KR');
-const counter = document.querySelector('[data-counter]');
 const camera = window.impress?.supported && window.impress();
 
-let position = { slide: Math.max(0, slides.findIndex((slide) => '#/' + slide.id === location.hash)), cue: 0 };
-let typing;
-let countAnimation;
+const qrFiles = import.meta.glob('../media/ot-app-qr.*', { eager: true, query: '?url', import: 'default' });
+const qrUrl = Object.entries(qrFiles).find(([path]) => /\.(png|svg|webp)$/i.test(path))?.[1];
+prepareScenes(root, qrUrl);
 
-function buildChessBoard() {
-  const position = [
-    'r.bq.rk.',
-    'ppp..ppp',
-    '..n..n..',
-    '..bp....',
-    '..BPP...',
-    '..N..N..',
-    'PP...PPP',
-    'R.BQ.RK.',
-  ];
-  const pieces = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' };
-  const board = document.querySelector('.chess-board');
-  const squares = document.createDocumentFragment();
+const scenes = createScenes(root);
+const revealCounts = slides.map((slide) => Number(slide.dataset.cues));
+const colorStart = slides.findIndex((slide) => slide.id === 'dama');
 
-  position.forEach((rank, row) => {
-    [...rank].forEach((piece, column) => {
-      const square = document.createElement('span');
-      square.className = 'chess-square';
-      square.classList.toggle('dark', (row + column) % 2 === 1);
-      if (piece !== '.') {
-        square.classList.add(piece === piece.toLowerCase() ? 'dark-piece' : 'light-piece');
-        square.textContent = pieces[piece.toLowerCase()];
-      }
-      squares.append(square);
-    });
-  });
-  board.append(squares);
+function slideHash(slide) {
+  return '#/' + slide.id;
 }
 
-function drawProjectRoute() {
-  const map = document.querySelector('.project-map');
-  const points = [...map.children].map((node) => ({
-    x: parseFloat(node.style.getPropertyValue('--x')) / 100 * map.clientWidth,
-    y: parseFloat(node.style.getPropertyValue('--y')) / 100 * map.clientHeight,
-  }));
-  for (let index = 1; index < points.length; index++) {
-    const start = points[index - 1];
-    const end = points[index];
-    const line = document.createElement('span');
-    line.className = 'map-link';
-    line.setAttribute('aria-hidden', 'true');
-    line.style.left = start.x + 'px';
-    line.style.top = start.y + 'px';
-    line.style.width = Math.hypot(end.x - start.x, end.y - start.y) + 'px';
-    line.style.transform = 'rotate(' + Math.atan2(end.y - start.y, end.x - start.x) + 'rad)';
-    map.before(line);
-  }
+function slideFromHash() {
+  return slides.findIndex((slide) => slideHash(slide) === location.hash || '#' + slide.id === location.hash);
 }
 
-function typeOpening() {
-  if (reducedMotion.matches) return;
-  const letters = [];
-  for (const line of document.querySelectorAll('[data-typing]')) {
-    const text = line.textContent;
-    line.setAttribute('aria-hidden', 'true');
-    line.replaceChildren(...[...text].map((character) => {
-      const letter = document.createElement('span');
-      letter.textContent = character;
-      letters.push(letter);
-      return letter;
-    }));
-  }
-  typing = gsap.fromTo(letters, { opacity: 0 }, {
-    opacity: 1,
-    duration: 0.05,
-    stagger: 0.048,
-    ease: 'none',
-  });
+let position = { slide: Math.max(0, slideFromHash()), cue: 0 };
+let arrival;
+
+function setAccessible(element, visible) {
+  element.inert = !visible;
+  element.setAttribute('aria-hidden', String(!visible));
 }
 
-function updateSlide(slide, cue) {
+function renderCue(slide, cue, instant) {
   slide.dataset.cue = String(cue);
-
-  for (const element of slide.querySelectorAll('[data-reveal]')) {
-    const visible = cue >= Number(element.dataset.reveal);
+  slide.toggleAttribute('data-instant-cue', instant);
+  for (const element of slide.querySelectorAll('[data-reveal], [data-show-at]')) {
+    const visible = element.hasAttribute('data-show-at')
+      ? cue === Number(element.dataset.showAt)
+      : cue >= Number(element.dataset.reveal);
     element.classList.toggle('visible', visible);
     element.inert = !visible;
-  }
-
-  for (const element of slide.querySelectorAll('[data-show-at]')) {
-    const visible = cue === Number(element.dataset.showAt);
-    element.classList.toggle('visible', visible);
-    element.classList.toggle('concealed', !visible);
-    element.inert = !visible;
-  }
-
-  for (const element of slide.querySelectorAll('[data-flip]')) {
-    const flipped = cue >= Number(element.dataset.flip);
-    element.parentElement.classList.toggle('flipped', flipped);
-    element.inert = !flipped;
-  }
-}
-
-function animateCue(slide, cue) {
-  if (slide.id === 'opening' && cue === 1) {
-    typing?.progress(1);
-    gsap.fromTo(slide.querySelector('.opening-answer'), { y: 12 }, {
-      y: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform',
-    });
-  }
-
-  if (slide.id === 'chess' && cue === 1) {
-    gsap.fromTo(slide.querySelector('.chess-ban'), { x: -9, skewX: -4 }, {
-      keyframes: [{ x: 8, skewX: 3 }, { x: -3, skewX: 0 }, { x: 0 }],
-      duration: 0.16, clearProps: 'transform',
-    });
-  }
-
-  if (slide.id === 'results' && cue === 2) {
-    const amount = { value: 0 };
-    counter.textContent = '0원';
-    countAnimation = gsap.to(amount, {
-      value: 5_000_000,
-      duration: 1.4,
-      ease: 'power2.out',
-      onUpdate: () => { counter.textContent = formatter.format(Math.round(amount.value)) + '원'; },
-      onComplete: () => { counter.textContent = '500만 원+'; },
-    });
-  }
-}
-
-function render(previous) {
-  const slide = slides[position.slide];
-  const total = String(slides.length).padStart(2, '0');
-  const current = String(position.slide + 1).padStart(2, '0');
-  const chapterName = slide.getAttribute('aria-label');
-  updateSlide(slide, position.cue);
-  if (!previous || previous.slide !== position.slide) {
-    for (const [index, panel] of slides.entries()) {
-      panel.inert = index !== position.slide;
-      panel.setAttribute('aria-hidden', String(panel.inert));
+    if (!element.matches('svg, .strike-word > span')) {
+      element.setAttribute('aria-hidden', String(!visible));
     }
-    announcement.textContent = current + '장, ' + chapterName;
   }
+}
 
-  chapter.textContent = chapterName;
+function renderControls() {
+  const slide = slides[position.slide];
+  const current = String(position.slide + 1).padStart(2, '0');
+  const total = String(slides.length).padStart(2, '0');
+  chapter.textContent = CHAPTER_LABELS[slide.dataset.chapter] + ' — ' + slide.dataset.label;
   slideNumber.textContent = current + ' / ' + total;
-  document.body.dataset.section = slide.id;
-  document.body.dataset.cue = String(position.cue);
-  document.body.dataset.accent = String(position.slide > 2 || (slide.id === 'formula' && position.cue === 4));
-  progress.style.width = ((position.slide + 1) / slides.length * 100) + '%';
+
+  chapterProgress(slide.dataset.chapter).forEach((state, index) => {
+    progressCells[index].dataset.state = state;
+  });
   previousButton.disabled = position.slide === 0 && position.cue === 0;
   nextButton.disabled = position.slide === slides.length - 1 && position.cue === revealCounts[position.slide];
-
-  countAnimation?.kill();
-  counter.textContent = '500만 원+';
-  if (!reducedMotion.matches && previous?.slide === position.slide && previous.cue < position.cue) {
-    animateCue(slide, position.cue);
-  }
 }
 
-function fitFlatMode() {
-  const fit = Math.min(window.innerWidth / 1440, window.innerHeight / 810);
-  root.style.setProperty('--fit', fit);
+function arrive() {
+  if (!arrival) return;
+
+  const { slide, kind, animate } = arrival;
+  const motion = !reducedMotion.matches;
+  arrival = undefined;
+  body.dataset.color = position.slide >= colorStart ? 'on' : 'off';
+  if (kind === 'camera') body.dataset.transition = 'rest';
+
+  slide.dataset.entry = animate && kind !== 'cut' ? kind : 'instant';
+  renderCue(slide, position.cue, !animate);
+  setAccessible(slide, true);
+  scenes.enter(slide, position.cue, { animate, motion });
+  slide.classList.add('is-ready');
+  announcement.textContent = (position.slide + 1) + '장, ' + slide.dataset.label;
 }
 
 function goTo(next) {
   const previous = position;
   if (next.slide === previous.slide && next.cue === previous.cue) return;
-  position = next;
-  render(previous);
-  if (previous.slide === next.slide) return;
 
-  if (camera) {
-    camera.goto(slides[next.slide]);
-  } else {
-    slides[previous.slide].classList.remove('active');
-    slides[next.slide].classList.add('active');
-    history.replaceState(null, '', '#/' + slides[next.slide].id);
+  position = next;
+  const slide = slides[next.slide];
+  const motion = !reducedMotion.matches;
+  renderControls();
+
+  if (previous.slide === next.slide) {
+    if (arrival) {
+      arrival.animate = false;
+      return;
+    }
+    const animate = motion && next.cue > previous.cue;
+    renderCue(slide, next.cue, !animate);
+    scenes.update(slide, next.cue, { animate, motion });
+    return;
   }
+
+  const outgoing = slides[previous.slide];
+  const transition = transitionFor(outgoing.dataset, slide.dataset);
+  const duration = motion && camera ? transition.duration : 0;
+  const kind = transition.kind === 'camera' && !camera ? slide.dataset.enter || 'fade' : transition.kind;
+  const animate = motion && next.slide > previous.slide && next.cue === 0;
+
+  if (next.slide < colorStart) body.dataset.color = 'off';
+  body.dataset.section = slide.id;
+  body.dataset.transition = kind;
+  outgoing.classList.remove('is-ready');
+  delete outgoing.dataset.entry;
+  setAccessible(outgoing, false);
+  scenes.leave();
+
+  const hash = slideHash(slide);
+  if (slideFromHash() !== next.slide) history.pushState(null, '', hash);
+  arrival = { slide, kind, animate };
+
+  if (camera) camera.goto(slide, duration);
+  if (!duration) arrive();
 }
 
 function go(direction) {
   goTo(movePresentation(position, direction, revealCounts));
+}
+
+function fitFlatMode() {
+  const fit = Math.min(window.innerWidth / 1440, window.innerHeight / 810);
+  root.style.setProperty('--fit', fit);
 }
 
 async function toggleFullscreen() {
@@ -216,7 +173,13 @@ async function toggleFullscreen() {
 
 function handleKey(event) {
   const { key, target } = event;
-  if (event.altKey || event.ctrlKey || event.metaKey || target?.matches?.('input, textarea, select, [contenteditable]')) return;
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (target?.matches?.('input[type="range"]')) {
+    if (key === 'Escape') target.blur();
+    if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key)) return;
+  } else if (target?.matches?.('input, textarea, select, [contenteditable]')) {
+    return;
+  }
 
   const forward = key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown' || (key === ' ' && !event.shiftKey);
   const backward = key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp' || (key === ' ' && event.shiftKey);
@@ -235,28 +198,57 @@ function handleKey(event) {
   if (key === 'End') goTo({ slide: slides.length - 1, cue: revealCounts.at(-1) });
 }
 
-buildChessBoard();
-drawProjectRoute();
+for (const slide of slides) {
+  Object.assign(slide.dataset, PLACES[slide.dataset.place]);
+  renderCue(slide, 0, true);
+  setAccessible(slide, false);
+}
 
-for (const slide of slides) updateSlide(slide, 0);
+for (const island of root.querySelectorAll('.island')) {
+  const { x, y, z, rotateY } = PLACES[island.dataset.place];
+  island.style.transform = 'translate(-50%, -50%) translate3d(' + x + 'px,' + y + 'px,' + (z - 230) + 'px) rotateY(' + rotateY + 'deg)';
+}
+
+// impress also listens for hash changes. Route these through the same duration/cue path as keys.
+window.addEventListener('hashchange', (event) => {
+  const index = slideFromHash();
+  if (index < 0) return;
+  event.stopImmediatePropagation();
+  if (index !== position.slide) goTo({ slide: index, cue: 0 });
+}, true);
+
+const firstSlide = slides[position.slide];
+if (slideFromHash() < 0) history.replaceState(null, '', slideHash(firstSlide));
+body.dataset.section = firstSlide.id;
+body.dataset.transition = firstSlide.dataset.enter === 'cut' ? 'cut' : 'rest';
+arrival = { slide: firstSlide, kind: firstSlide.dataset.enter === 'cut' ? 'cut' : 'instant', animate: !reducedMotion.matches };
+
 if (camera) {
-  root.addEventListener('impress:stepenter', ({ target }) => {
-    const index = slides.indexOf(target);
-    if (index === -1 || index === position.slide) return;
-    const previous = position;
-    position = { slide: index, cue: 0 };
-    render(previous);
+  root.addEventListener('impress:steprefresh', ({ target }) => {
+    if (arrival?.slide === target) arrive();
   });
   camera.init();
 } else {
-  document.body.classList.add('flat-mode');
-  slides[position.slide].classList.add('active');
+  body.classList.add('flat-mode');
   fitFlatMode();
   window.addEventListener('resize', fitFlatMode);
 }
 
-render();
-if (position.slide === 0) typeOpening();
+renderControls();
+arrive();
+
+reducedMotion.addEventListener('change', () => {
+  const slide = slides[position.slide];
+  scenes.leave();
+  if (arrival) {
+    arrival.animate = false;
+    camera?.goto(slide, 0);
+    arrive();
+  } else {
+    renderCue(slide, position.cue, true);
+    scenes.enter(slide, position.cue, { animate: false, motion: !reducedMotion.matches });
+  }
+});
 
 window.addEventListener('keydown', handleKey, true);
 window.addEventListener('keyup', handleKey, true);
