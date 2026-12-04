@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d17">
+  <meta name="description" content="배움에서 경험까지, 브릿지데이 신입생 발표.">
+  <title>만드는 사람입니다 · 브릿지데이</title>
+  <link rel="icon" href="data:,">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <main id="impress" aria-label="만드는 사람입니다" data-width="1440" data-height="810" data-max-scale="4" data-transition-duration="1000">
+    <section id="opening" class="step slide opening" aria-label="오프닝" data-cues="1" data-x="0" data-y="0">
+      <div class="opening-copy">
+        <h1 aria-label="저는 개발을 잘하는 사람이 아닙니다"><span data-typing>저는 개발을</span><br><span data-typing>잘하는 사람이 아닙니다</span></h1>
+        <p class="opening-answer" data-reveal="1">그런데 지금, 실제로 돌아가는<br>서비스를 몇 개 운영하고 있어요.</p>
+      </div>
+    </section>
+
+    <section id="question" class="step slide question" aria-label="손들기 질문" data-cues="0" data-x="1800" data-y="80" data-z="-140" data-rotate-y="-8">
+      <h2 class="poster-copy">잘하는 동기 옆에서<br>뒤처진다고 느낀 적<br>있나요?</h2>
+      <p class="aside-copy">코딩에 자신 없었던 분, 손 들어볼까요?</p>
+    </section>
+
+    <section id="formula" class="step slide formula" aria-label="네 단계" data-cues="4" data-x="3500" data-y="-250" data-z="-500" data-rotate-y="9">
+      <h2>배운 걸 어떻게 내 경험으로 만들었을까요?</h2>
+      <ol class="formula-list">
+        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">01</div><div class="card-side card-front" data-flip="1"><small>01</small><strong>배움</strong></div></li>
+        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">02</div><div class="card-side card-front" data-flip="2"><small>02</small><strong>모방</strong></div></li>
+        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">03</div><div class="card-side card-front" data-flip="3"><small>03</small><strong>창조</strong></div></li>
+        <li class="formula-card"><div class="card-side card-back" aria-hidden="true">04</div><div class="card-side card-front" data-flip="4"><small>04</small><strong>경험</strong></div></li>
+      </ol>
+    </section>
+
+    <section id="chess" class="step slide chess" aria-label="코딩캠프 체스" data-cues="2" data-x="4950" data-y="620" data-z="-1650" data-rotate-y="-19" data-rotate-z="3">
+      <div class="chess-context">
+        <h2>코딩캠프에서 만든 것</h2>
+        <div class="chess-demo">
+          <figure class="chess-figure">
+            <figcaption>Chess.com · 당시 화면 재구성</figcaption>
+            <div class="chess-board" role="img" aria-label="체스 경기 중반을 재구성한 체스판"></div>
+          </figure>
+          <figure class="editor">
+            <figcaption><span class="editor-light" aria-hidden="true"></span>Tampermonkey</figcaption>
+            <div class="editor-content">
+              <p class="editor-file">userscript.js</p>
+              <pre aria-label="발표용 코드 화면 예시"><code><span class="code-comment">// ==UserScript==</span>
+<span class="code-key">// @name</span>  Chess
+<span class="code-comment">// ==/UserScript==</span>
+
+<span class="code-comment">// 코딩캠프 당시 편집기 화면 재구성</span></code></pre>
+            </div>
+          </figure>
+        </div>
+      </div>
+      <div class="chess-outcome">
+        <p class="chess-ban" data-reveal="1">계정 영구 정지</p>
+        <p class="chess-lesson" data-reveal="2">따라만 하면<br>내 것이 되지 않는다</p>
+      </div>
+    </section>
+
+    <section id="dama" class="step slide project" aria-label="담아" data-cues="1" data-x="3860" data-y="2200" data-z="-750" data-rotate-x="12" data-rotate-y="12">
+      <h2>친구들이 앱을 만들었다길래,<br>저도 만들었어요.</h2>
+      <div class="project-body">
+        <aside class="project-caption">
+          <p class="project-name">담아</p>
+          <p class="project-detail">친구에게서<br>운영 중인 서비스까지</p>
+          <p class="swap-label"><span data-show-at="0">현재 운영 화면</span><span data-show-at="1">리디자인 시안</span></p>
+        </aside>
+        <div class="media-frame swap">
+          <img src="./media/dama-current.webp" alt="담아의 현재 웹 홈 화면" data-show-at="0" width="1440" height="1050">
+          <img src="./media/dama-redesign.webp" alt="한지와 픽셀 그래픽을 사용한 담아 웹 홈 리디자인 시안" data-show-at="1" width="1500" height="1006">
+        </div>
+      </div>
+    </section>
+
+    <section id="hackathon" class="step slide project" aria-label="설명해봐와 IT다" data-cues="1" data-x="1830" data-y="2200" data-z="-1880" data-rotate-y="-17">
+      <h2>잘하는 팀의 방식을<br>가져왔습니다.</h2>
+      <div class="project-body paired">
+        <figure>
+          <div class="media-frame"><img src="./media/explain.webp" alt="설명해봐의 학생 응시 화면 캡처" width="1200" height="676"></div>
+          <figcaption><strong>설명해봐</strong><span>바이브톤 최우수</span></figcaption>
+        </figure>
+        <figure data-reveal="1">
+          <div class="media-frame"><img src="./media/itda.webp" alt="IT다 서비스 시연 화면 캡처" width="1200" height="676"></div>
+          <figcaption><strong>IT다</strong><span>교내 해커톤 최우수</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="capstone" class="step slide project" aria-label="이래가꼬와 산단IT다" data-cues="1" data-x="-250" data-y="1750" data-z="-650" data-rotate-x="-7" data-rotate-y="15">
+      <h2>대상에서 캡스톤으로,<br>지금은 시청에서 테스트 중.</h2>
+      <div class="project-body capstone-media">
+        <figure>
+          <div class="media-frame"><img src="./media/iraegakko.webp" alt="이래가꼬 팀의 대상 수상 사진" width="1467" height="1100"></div>
+          <figcaption><strong>이래가꼬</strong><span>대상</span></figcaption>
+        </figure>
+        <figure data-reveal="1">
+          <div class="media-frame map-frame"><img src="./media/sandan.webp" alt="산단IT다에서 필지를 선택한 지도와 상세 정보 패널" width="1500" height="705"></div>
+          <figcaption><strong>산단IT다</strong><span>캡스톤 디자인</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="erpsim" class="step slide project" aria-label="ERPsim 세계대회 우승" data-cues="1" data-x="-1980" data-y="2500" data-z="-1360" data-rotate-y="-14" data-rotate-z="-4">
+      <h2>ERPsim Year-End Cup<br>EAST 2026 <em>우승</em></h2>
+      <div class="project-body">
+        <aside class="project-caption">
+          <p class="project-name">ERPsim</p>
+          <p class="project-detail">AI 활용 방식을<br>보고 팀에 적용</p>
+          <p class="swap-label"><span data-show-at="0">경기 라운드</span><span data-show-at="1">최종 우승 결과</span></p>
+        </aside>
+        <div class="media-frame swap">
+          <img src="./media/erp-round.webp" alt="ERPsim 경기 라운드 화면" data-show-at="0" width="773" height="345">
+          <img src="./media/erp-final.webp" alt="ERPsim Year-End Cup EAST 2026 우승 결과 화면" data-show-at="1" width="1270" height="722">
+        </div>
+      </div>
+    </section>
+
+    <section id="ot" class="step slide project" aria-label="2027 신입생 OT" data-cues="1" data-x="-3550" data-y="1080" data-z="-450" data-rotate-x="8" data-rotate-y="11">
+      <h2>2027 신입생 OT,<br>지금 만들고 있습니다.</h2>
+      <div class="project-body ot-body">
+        <aside class="project-caption">
+          <p class="project-name">연암공대 OT</p>
+          <p class="project-detail">다음 장소를 찾고<br>활동을 인증합니다.</p>
+        </aside>
+        <figure>
+          <div class="media-frame phone"><img src="./media/ot-map.webp" alt="OT 참가자가 다음 장소를 확인하는 캠퍼스 지도" width="390" height="844"></div>
+          <figcaption>캠퍼스 지도</figcaption>
+        </figure>
+        <figure data-reveal="1">
+          <div class="media-frame phone"><img src="./media/ot-qr.webp" alt="신입생 OT QR 인증 확인 화면" width="390" height="844"></div>
+          <figcaption>QR 인증</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="results" class="step slide results" aria-label="학점과 장학금·상금" data-cues="2" data-x="-3660" data-y="-630" data-z="-1140" data-rotate-y="-5">
+      <h2>대학 생활에서 쌓인 것</h2>
+      <div class="results-grid">
+        <div class="result">
+          <p class="result-label">학점 백분위</p>
+          <p class="score" data-reveal="1">99%</p>
+        </div>
+        <div class="result">
+          <p class="result-label">장학금 · 상금 합계</p>
+          <p class="money" data-reveal="2" aria-label="500만 원 이상"><span data-counter>500만 원+</span></p>
+        </div>
+      </div>
+      <p class="result-sources" data-reveal="2">성적 장학금 · 전문인재 장학금 · 대회 상금 · 멘토링 우수사례 상금</p>
+    </section>
+
+    <section id="practice" class="step slide practice" aria-label="신입생에게 권하는 세 가지" data-cues="3" data-x="-1940" data-y="-860" data-z="-530" data-rotate-y="8">
+      <h2>신입생이 바로 할 수 있는 세 가지</h2>
+      <ol>
+        <li data-reveal="1"><span>01</span><strong>수업 예제를 일주일 안에 바꿔 만들기</strong></li>
+        <li data-reveal="2"><span>02</span><strong>써보고 싶은 아이디어를 재료 노트에 쓰기</strong></li>
+        <li data-reveal="3"><span>03</span><strong>해커톤에 나가서 경험 쌓기</strong></li>
+      </ol>
+    </section>
+
+    <section id="ending" class="step slide ending" aria-label="전체 프로젝트 지도와 마지막 문장" data-cues="1" data-x="600" data-y="500" data-z="210" data-scale="6.8">
+      <div class="map-window">
+        <ul class="project-map" aria-label="거쳐온 프로젝트">
+          <li style="--x: 8%; --y: 59%">담아</li>
+          <li style="--x: 23%; --y: 29%">설명해봐</li>
+          <li style="--x: 36%; --y: 48%">IT다</li>
+          <li style="--x: 48%; --y: 72%">이래가꼬</li>
+          <li style="--x: 61%; --y: 55%">산단IT다</li>
+          <li style="--x: 70%; --y: 20%">ERPsim</li>
+          <li style="--x: 85%; --y: 40%">OT</li>
+          <li style="--x: 90%; --y: 69%">뽀모도로</li>
+        </ul>
+      </div>
+      <div class="closing-copy" data-reveal="1">
+        <p>저는 개발을 잘하는 사람이 아닙니다.</p>
+        <h2>하지만 저는<br><em>만드는</em> 사람입니다.</h2>
+        <a href="https://dailydama.co.kr/" target="_blank" rel="noopener">dailydama.co.kr <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <header class="deck-header" aria-hidden="true"><span>브릿지데이 <i></i> <span id="chapter">오프닝</span></span><span id="slide-number">01 / 12</span></header>
+  <p class="sr-only" id="slide-announcement" role="status"></p>
+  <nav class="controls" aria-label="발표 조작">
+    <button id="previous" type="button" aria-label="이전" aria-keyshortcuts="ArrowLeft" title="이전 (←)">←</button>
+    <button id="next" type="button" aria-label="다음" aria-keyshortcuts="ArrowRight" title="다음 (→)">→</button>
+    <button id="fullscreen" type="button" aria-label="전체 화면" aria-keyshortcuts="f" title="전체 화면 (F)">⛶</button>
+  </nav>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+</body>
+</html>

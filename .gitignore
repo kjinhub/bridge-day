@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.playwright-mcp/
+발표 웹 시안-png.zip
+발표자-대본.md
