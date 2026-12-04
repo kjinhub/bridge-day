@@ -48,26 +48,7 @@ function addParticles(container, count, center = false) {
   container.append(...particles);
 }
 
-function addQrImages(root, url) {
-  const qr = document.createElement('img');
-  qr.src = url;
-  qr.alt = 'OT 앱 접속 QR 코드';
-
-  const otQr = document.createElement('figure');
-  const caption = document.createElement('figcaption');
-  caption.textContent = '지금 접속해 보세요';
-  otQr.dataset.reveal = '1';
-  otQr.className = 'ot-qr';
-  otQr.append(qr, caption);
-  root.querySelector('#ot .ot-media').append(otQr);
-  root.querySelector('#ot').dataset.cues = '1';
-
-  const endingQr = qr.cloneNode();
-  endingQr.className = 'closing-qr';
-  root.querySelector('.closing-copy').append(endingQr);
-}
-
-export function prepareScenes(root, qrUrl) {
+export function prepareScenes(root) {
   buildChessBoard(root.querySelector('.chess-board'));
   const server = document.querySelector('#server-box');
   for (const model of root.querySelectorAll('.server-model')) {
@@ -98,7 +79,6 @@ export function prepareScenes(root, qrUrl) {
 
   addParticles(root.querySelector('.dust'), 20);
   addParticles(root.querySelector('.confetti'), 32, true);
-  if (qrUrl) addQrImages(root, qrUrl);
 }
 
 function rise(timeline, element, distance = 28) {
@@ -144,7 +124,7 @@ const entrances = {
     animateFigure(timeline, slide.querySelector('.paired figure'), -25);
   },
   ot(timeline, slide) {
-    timeline.from(slide.querySelectorAll('.ot-media figure:not(.ot-qr)'), {
+    timeline.from(slide.querySelectorAll('.ot-media figure'), {
       opacity: 0, y: 52, duration: .8, stagger: .11, ease: 'power3.out',
     });
   },
@@ -243,9 +223,6 @@ const cues = {
     timeline.from(slide.querySelectorAll('.lineage > *'), {
       opacity: 0, y: 10, duration: .38, stagger: .14, ease: 'power2.out',
     }, .32);
-  },
-  ot(timeline, slide) {
-    timeline.from(slide.querySelector('.ot-qr'), { scale: .66, opacity: 0, duration: .65, ease: 'back.out(1.4)' });
   },
   strength(timeline, slide, cue) {
     const arrow = slide.querySelector('.mirror-arrow[data-reveal="' + cue + '"] path');

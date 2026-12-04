@@ -38,9 +38,7 @@ const progressCells = [...document.querySelectorAll('.progress li')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const camera = window.impress?.supported && window.impress();
 
-const qrFiles = import.meta.glob('../media/ot-app-qr.*', { eager: true, query: '?url', import: 'default' });
-const qrUrl = Object.entries(qrFiles).find(([path]) => /\.(png|svg|webp)$/i.test(path))?.[1];
-prepareScenes(root, qrUrl);
+prepareScenes(root);
 
 const scenes = createScenes(root);
 const revealCounts = slides.map((slide) => Number(slide.dataset.cues));

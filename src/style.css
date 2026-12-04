@@ -740,15 +740,6 @@ body[data-color="off"] .color-wave { display: none; }
 }
 .phone img { object-fit: contain; }
 
-.ot-qr img, .closing-qr {
-  padding: 12px;
-  border-radius: 8px;
-  background: #fff;
-  object-fit: contain;
-}
-.ot-qr img { width: 314px; height: 314px; }
-.closing-qr { position: absolute; right: 0; bottom: 2px; width: 120px; height: 120px; padding: 6px; }
-
 .mirror {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1.25fr);
