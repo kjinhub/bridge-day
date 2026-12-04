@@ -1,6 +1,11 @@
 import { gsap } from 'gsap';
+import damaShot from '../media/dama-current.webp';
+import sandanShot from '../media/sandan.webp';
 
-const SERVER_SERVICES = ['담아', '산단IT다'];
+const SERVER_SERVICES = [
+  { name: '담아', image: damaShot },
+  { name: '산단IT다', image: sandanShot },
+];
 
 function buildChessBoard(board) {
   const position = [
@@ -68,9 +73,14 @@ export function prepareScenes(root, qrUrl) {
   }
 
   const orbit = root.querySelector('.orbit');
-  SERVER_SERVICES.forEach((name, index) => {
+  SERVER_SERVICES.forEach(({ name, image }, index) => {
     const item = document.createElement('li');
-    item.textContent = name;
+    const shot = document.createElement('img');
+    const label = document.createElement('span');
+    shot.src = image;
+    shot.alt = '';
+    label.textContent = name;
+    item.append(shot, label);
     item.style.setProperty('--angle', (64 + index * 180) + 'deg');
     orbit.append(item);
   });
