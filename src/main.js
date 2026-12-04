@@ -190,12 +190,7 @@ function goTo(next) {
   if (previous.slide === next.slide) return;
 
   if (camera) {
-    const outgoing = slides[previous.slide];
-    if (!reducedMotion.matches) {
-      outgoing.classList.add('leaving');
-      window.setTimeout(() => outgoing.classList.remove('leaving'), 235);
-    }
-    camera.goto(slides[next.slide], reducedMotion.matches ? 0 : undefined);
+    camera.goto(slides[next.slide]);
   } else {
     slides[previous.slide].classList.remove('active');
     slides[next.slide].classList.add('active');

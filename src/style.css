@@ -128,7 +128,6 @@ img { display: block; max-width: 100%; }
   width: 0;
   height: 100%;
   background: #838ca3;
-  transition: width 300ms ease-out, background 250ms;
 }
 
 body[data-accent="true"] #progress-bar { background: #9272fe; }
@@ -143,13 +142,9 @@ body[data-accent="true"] #progress-bar { background: #9272fe; }
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 325ms ease, visibility 325ms;
 }
 
-.step.active,
-.step.leaving { visibility: visible; }
-.step.active { opacity: 1; pointer-events: auto; }
-.step.leaving { transition: opacity 210ms ease; }
+.step.active { opacity: 1; visibility: visible; pointer-events: auto; }
 #impress .step[aria-hidden="true"] { pointer-events: none; }
 
 .slide h2 {
