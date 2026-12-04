@@ -2,6 +2,8 @@ import { gsap } from 'gsap';
 import damaShot from '../media/dama-current.webp';
 import sandanShot from '../media/sandan.webp';
 
+// 비교 화면이 끝난 뒤에도 이전 화면이 왼쪽에 조금 남아 두 화면이 함께 보이게 한다.
+const REVEALED_SPLIT = 24;
 const SERVER_SERVICES = [
   { name: '담아', image: damaShot },
   { name: '산단IT다', image: sandanShot },
@@ -249,12 +251,11 @@ const cues = {
   },
   strength(timeline, slide) {
     draw(timeline, slide.querySelector('.cycle-arrow path'));
-    timeline.from(slide.querySelector('.eyebrow'), { opacity: 0, duration: .38 }, .46);
   },
   ending(timeline, slide, cue) {
     if (cue === 1) {
       draw(timeline, slide.querySelector('.future-link'));
-      timeline.from(slide.querySelector('.future-point'), { opacity: 0, duration: .35 }, .49);
+      timeline.from(slide.querySelectorAll('.future-point'), { opacity: 0, duration: .35, stagger: .5 }, 0);
     } else {
       rise(timeline, slide.querySelector('.closing-copy'), 13);
     }
@@ -279,7 +280,7 @@ export function createScenes(root) {
   const comparison = range.closest('.comparison');
   const defaultSplit = Number(range.defaultValue);
   const serverDays = root.querySelector('.server-days');
-  const futurePoint = root.querySelector('.future-point');
+  const futurePoint = root.querySelector('.future-goal');
   let entrance;
   let reveal;
   let ambient;
@@ -301,7 +302,7 @@ export function createScenes(root) {
     const sync = () => { setSplit(split.value); };
     comparisonSweep = timeline
       .to(split, { value: 100, duration: .25, ease: 'power1.in', onUpdate: sync })
-      .to(split, { value: 0, duration: 1.08, ease: 'power2.inOut', onUpdate: sync });
+      .to(split, { value: REVEALED_SPLIT, duration: 1.08, ease: 'power2.inOut', onUpdate: sync });
   }
 
   function startAmbient(slide) {
@@ -333,7 +334,7 @@ export function createScenes(root) {
 
   return {
     enter(slide, cue, { animate, motion }) {
-      if (slide.id === 'dama') setSplit(cue === 0 ? defaultSplit : 0);
+      if (slide.id === 'dama') setSplit(cue === 0 ? defaultSplit : REVEALED_SPLIT);
       const build = entrances[slide.id];
       if (animate && build) entrance = play(slide, (timeline) => build(timeline, slide));
       if (motion) startAmbient(slide);
@@ -351,7 +352,7 @@ export function createScenes(root) {
 
       if (slide.id === 'dama') {
         if (animate) reveal = play(slide, animateComparison);
-        else setSplit(cue === 0 ? defaultSplit : 0);
+        else setSplit(cue === 0 ? defaultSplit : REVEALED_SPLIT);
       } else if (animate && cues[slide.id]) {
         reveal = play(slide, (timeline) => cues[slide.id](timeline, slide, cue));
       }
