@@ -2,8 +2,6 @@ import { gsap } from 'gsap';
 import damaShot from '../media/dama-current.webp';
 import sandanShot from '../media/sandan.webp';
 
-// 비교 화면이 끝난 뒤에도 이전 화면이 왼쪽에 조금 남아 두 화면이 함께 보이게 한다.
-const REVEALED_SPLIT = 24;
 const SERVER_SERVICES = [
   { name: '담아', image: damaShot },
   { name: '산단IT다', image: sandanShot },
@@ -254,34 +252,12 @@ function play(slide, build) {
 }
 
 export function createScenes(root) {
-  const range = root.querySelector('.compare-input');
-  const comparison = range.closest('.comparison');
-  const defaultSplit = Number(range.defaultValue);
   const serverDays = root.querySelector('.server-days');
   const futurePoint = root.querySelector('.future-goal');
   let entrance;
   let reveal;
   let ambient;
   let orbit;
-  let comparisonSweep;
-
-  function setSplit(value) {
-    range.value = Math.round(value);
-    comparison.style.setProperty('--split', value + '%');
-  }
-
-  range.addEventListener('input', () => {
-    comparisonSweep?.kill();
-    setSplit(Number(range.value));
-  });
-
-  function animateComparison(timeline) {
-    const split = { value: Number(range.value) };
-    const sync = () => { setSplit(split.value); };
-    comparisonSweep = timeline
-      .to(split, { value: 100, duration: .25, ease: 'power1.in', onUpdate: sync })
-      .to(split, { value: REVEALED_SPLIT, duration: 1.08, ease: 'power2.inOut', onUpdate: sync });
-  }
 
   function startAmbient(slide) {
     if (slide.id !== 'server') return;
@@ -312,14 +288,13 @@ export function createScenes(root) {
 
   return {
     enter(slide, cue, { animate, motion }) {
-      if (slide.id === 'dama') setSplit(cue === 0 ? defaultSplit : REVEALED_SPLIT);
       const build = entrances[slide.id];
       if (animate && build) entrance = play(slide, (timeline) => build(timeline, slide));
       if (motion) startAmbient(slide);
       syncCue(slide, cue, motion);
     },
     update(slide, cue, { animate, motion }) {
-      if (entrance && slide.id !== 'dama') {
+      if (entrance) {
         entrance.finish();
         entrance = undefined;
       }
@@ -328,10 +303,7 @@ export function createScenes(root) {
       serverDays.hidden = true;
       syncCue(slide, cue, motion);
 
-      if (slide.id === 'dama') {
-        if (animate) reveal = play(slide, animateComparison);
-        else setSplit(cue === 0 ? defaultSplit : REVEALED_SPLIT);
-      } else if (animate && cues[slide.id]) {
+      if (animate && cues[slide.id]) {
         reveal = play(slide, (timeline) => cues[slide.id](timeline, slide, cue));
       }
     },
@@ -341,7 +313,6 @@ export function createScenes(root) {
       ambient?.revert();
       orbit?.revert();
       entrance = reveal = ambient = orbit = undefined;
-      comparisonSweep = undefined;
       serverDays.hidden = true;
       futurePoint.removeAttribute('data-blink');
     },

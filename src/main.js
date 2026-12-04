@@ -172,12 +172,7 @@ async function toggleFullscreen() {
 function handleKey(event) {
   const { key, target } = event;
   if (event.altKey || event.ctrlKey || event.metaKey) return;
-  if (target?.matches?.('input[type="range"]')) {
-    if (key === 'Escape') target.blur();
-    if (['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(key)) return;
-  } else if (target?.matches?.('input, textarea, select, [contenteditable]')) {
-    return;
-  }
+  if (target?.matches?.('input, textarea, select, [contenteditable]')) return;
 
   const forward = key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown' || (key === ' ' && !event.shiftKey);
   const backward = key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp' || (key === ' ' && event.shiftKey);
