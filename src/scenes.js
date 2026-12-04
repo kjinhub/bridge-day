@@ -149,10 +149,8 @@ const entrances = {
     });
   },
   strength(timeline, slide) {
-    timeline.fromTo(slide.querySelectorAll('.strength-list li'), {
-      '--card-light': '0%', '--card-fill': '0%',
-    }, {
-      '--card-light': '76%', '--card-fill': '16%', duration: .54, stagger: .16, ease: 'power2.out',
+    timeline.from(slide.querySelectorAll('.mirror-then'), {
+      y: 18, opacity: 0, duration: .5, stagger: .22, ease: 'power3.out',
     });
   },
   ending(timeline, slide) {
@@ -249,8 +247,11 @@ const cues = {
   ot(timeline, slide) {
     timeline.from(slide.querySelector('.ot-qr'), { scale: .66, opacity: 0, duration: .65, ease: 'back.out(1.4)' });
   },
-  strength(timeline, slide) {
-    draw(timeline, slide.querySelector('.cycle-arrow path'));
+  strength(timeline, slide, cue) {
+    const arrow = slide.querySelector('.mirror-arrow[data-reveal="' + cue + '"] path');
+    if (arrow) draw(timeline, arrow);
+    const line = slide.querySelector(':is(.mirror-now, .mirror-claim)[data-reveal="' + cue + '"]');
+    timeline.from(line, { x: cue < 4 ? 26 : 0, y: cue < 4 ? 0 : 16, opacity: 0, duration: .55, ease: 'power3.out' }, cue < 4 ? .18 : 0);
   },
   ending(timeline, slide, cue) {
     if (cue === 1) {
