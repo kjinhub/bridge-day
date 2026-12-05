@@ -60,8 +60,9 @@ body[data-section="opening"] { background: #000; }
 body[data-section="opening"]::before,
 body[data-section="dropout"]::before,
 body[data-section="dropout"] .deck-header,
-body[data-section="dropout"] .controls,
 body[data-section="dropout"] .progress { display: none; }
+/* 키보드가 없는 태블릿에서도 넘길 수 있게 버튼은 남기고, 빈 화면을 해치지 않게 흐리게 둔다. */
+body[data-section="dropout"] .controls { opacity: .3; }
 
 #impress, .step, .deck-header, .progress {
   -webkit-user-select: none;
